@@ -35,7 +35,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('we-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){function apply(t){document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}try{var t=localStorage.getItem('we-theme');if(t==='light'||t==='dark'){apply(t);}}catch(e){}window.__weToggleTheme=function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';var next=cur==='dark'?'light':'dark';apply(next);try{localStorage.setItem('we-theme',next);}catch(e){}};document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var btn=t.closest('[data-theme-toggle]');if(!btn||btn.getAttribute('data-hydrated')==='1')return;window.__weToggleTheme();});})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const siteConfig = getSiteConfig();
